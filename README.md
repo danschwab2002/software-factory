@@ -117,8 +117,11 @@ Por qué así:
 - El drive del Captain guarda lo que no es código y tiene que sobrevivir a los threads:
   reglas del crew, plantillas, reportes. Su `AGENTS.md` no lo leen los threads del crew;
   el que sí leen todos es `CREW.md` ([Captains](https://docs.capy.ai/captains#captain-drive)).
-- Los archivos del drive se leen cuando hacen falta y no ocupan espacio en cada pedido,
-  a diferencia de las instrucciones del repositorio, que se cargan en todos los turnos.
+- El drive no se carga entero en cada turno: un skill muestra su nombre y una línea de
+  para qué sirve hasta que alguien lo abre, y del drive se leen las pocas líneas que cada
+  thread necesita. Las instrucciones del repositorio, en cambio, se cargan en todos los
+  turnos, y por eso el `AGENTS.md` del repo tiene que ser corto
+  ([Skills](https://docs.capy.ai/skills)).
 
 ## Qué hace Capy y qué ponés vos
 
@@ -130,7 +133,7 @@ Capy ya resuelve la parte mecánica:
 - **Reparto**: un thread por trabajo, agrupados en un crew que el Captain dirige, con cada
   trabajo registrado como issue ([Captains](https://docs.capy.ai/captains)).
 - **Revisión**: un agente revisor lee el cambio en una copia del repositorio en el commit
-  exacto y deja hallazgos con severidad, ordenados por hilo
+  exacto y deja cada hallazgo como un comentario en el PR, con severidad
   ([Reviews](https://docs.capy.ai/review)).
 - **Automatizaciones**: prompts guardados que corren solos cuando se abre o se actualiza un
   PR ([Automations](https://docs.capy.ai/automations)).
@@ -189,7 +192,7 @@ medición que los respalde.
 
 ## Cómo dejar tu opinión
 
-Abrí un [issue](../../issues/new?template=opinion.md) con la plantilla de opinión: qué
+Abrí un [issue](https://github.com/danschwab2002/software-factory/issues/new?template=opinion.md) con la plantilla de opinión: qué
 probaste, qué funcionó y qué no. Me sirve sobre todo lo que tuviste que adivinar, porque
 eso es exactamente lo que hay que corregir en estas reglas.
 
