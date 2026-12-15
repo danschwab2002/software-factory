@@ -3,10 +3,15 @@
 Un revisor que lee el cambio y no lo escribió. Lee el diff completo en el commit exacto
 del PR, con el pedido y las reglas del proyecto al lado, y clasifica lo que encuentra.
 
-Capy trae su propio revisor ([Reviews](https://docs.capy.ai/review)), que ya hace esto y
-deja hallazgos con severidad y estado. Usá este texto cuando quieras el tuyo en una
-automatización, por ejemplo porque el de Capy no está disponible en tu plan, o porque
-necesitás reglas que el de Capy no tiene.
+## Usá uno, no dos
+
+- **Si tu plan de Capy tiene reviews, usá la nativa** y no instales esta. Se activa por
+  repositorio en **Settings → Review**, con tres modos: apagada, una vez por PR (cuando se
+  abre) o en cada push. Activarla consume los créditos de review de tu plan
+  ([Reviews](https://docs.capy.ai/review)).
+- **Si no la tenés, instalá este texto** como automatización, abajo.
+- **Nunca las dos.** Dos revisores sobre el mismo cambio dejan hallazgos duplicados y el
+  autor contesta dos veces lo mismo.
 
 ## Por qué tres niveles y no dos
 

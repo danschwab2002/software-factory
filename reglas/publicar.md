@@ -3,6 +3,9 @@
 Tres momentos y una pregunta cada uno: ¿está listo para entrar?, ¿se puede volver atrás?,
 ¿funciona después de publicar?
 
+Los comandos de este archivo los corre el **Captain**, no la persona. La persona dice que sí
+antes del paso 2.
+
 ## 1. Antes de mergear
 
 Todo sobre el **mismo commit**, el que es la punta del PR hoy:
@@ -43,7 +46,8 @@ Anotá el commit del merge. Es el que se va a verificar y a observar.
 ## 4. Comprobar que funciona
 
 - El chequeo de salud del servicio responde bien (el que devuelve 200 y dice «estoy
-  vivo»). Si falla: vuelta atrás inmediata, sin investigar primero.
+  vivo»). Si falla: vuelta atrás inmediata, sin investigar primero. Si tu proyecto no tiene
+  un chequeo de salud, la comprobación es abrir la aplicación y hacer la acción principal.
 - Una prueba de humo del camino principal: abrir la pantalla principal, hacer la acción
   más común, ver que responde. No es la suite: son treinta segundos.
 - Si el cambio toca algo que sólo se juzga en el uso real (una pantalla en el teléfono,
