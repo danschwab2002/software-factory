@@ -58,8 +58,13 @@ Anotá el commit del merge. Es el que se va a verificar y a observar.
 Se escribe **antes** de publicar, y tiene que ser una frase que alguien pueda ejecutar sin
 pensar:
 
-- **Revertir el commit**: `git revert <COMMIT>` sobre la rama principal, PR y publicar. Es
-  el camino normal si no hay migraciones.
+- **Revertir el commit**: `git revert -m 1 <COMMIT DEL MERGE>` sobre la rama principal,
+  PR y publicar. Es el camino normal si no hay migraciones.
+  `-m 1` es obligatorio cuando el PR entró con un merge: ese commit tiene dos padres y git
+  no sabe por dónde deshacer. Sin `-m 1` responde «is a merge but no -m option was given» y
+  no hace nada. El `1` significa «el lado principal», o sea la rama a la que mergeaste.
+  Revertir el merge deshace **todos** los commits del PR; revertir el último commit del PR
+  deja adentro el resto.
 - **Volver al despliegue anterior** desde el panel del servicio, si la publicación falló y
   hay que recuperar rápido.
 - **Datos**: si el cambio migró datos, la vuelta atrás del código no alcanza. Si no hay una
