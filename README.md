@@ -127,7 +127,7 @@ threads leen.
 | `CREW.md` | Drive del Captain | Todos los threads del crew, en cada turno. |
 | `NOTES.md` | Drive del Captain | El Captain; vos lo podés leer. |
 | `plantillas/brief.md`, `plantillas/pull-request.md`, `plantillas/reporte.md` | Drive del Captain | El Captain y los threads. |
-| `reglas/*.md` | Drive del Captain | El Captain, los threads y el revisor. |
+| `reglas/*.md` | Drive del Captain | El Captain y los threads del crew. La review de Capy **no** lee el drive: lee el `AGENTS.md` del repo. |
 | Este README y `docs/` | Tu repositorio o donde descargues esto | Vos. |
 
 Por qué así:
@@ -144,6 +144,11 @@ Por qué así:
   para qué sirve hasta que alguien lo abre. Las instrucciones del repositorio, en cambio,
   se cargan en todos los turnos, y por eso el `AGENTS.md` del repo tiene que ser corto
   ([Skills](https://docs.capy.ai/skills)).
+- **El revisor no lee el drive.** La review de Capy lee los `AGENTS.md` del repositorio y
+  aplica lo que dice ahí como hallazgo ([Reviews](https://docs.capy.ai/review)); el drive
+  del Captain es de los threads del crew. Por eso la regla de evidencia está dos veces: la
+  versión completa en `reglas/evidencia.md` y la mínima, escrita como bloqueante, en la
+  plantilla de `AGENTS.md`.
 
 Los códigos: el Captain abre un issue con tu pedido y tiene un código (por ejemplo
 `PROY-12`); cada thread tiene el suyo (por ejemplo `PROY-14`). El brief se nombra con el
@@ -174,15 +179,16 @@ Vos ponés lo que ninguna herramienta adivina:
 ## Qué es obligatorio y qué depende de que se cumpla
 
 Esta sección es la más importante del repo, porque separa lo que falla solo de lo que
-falla cuando alguien se olvida. En mi proyecto —el que uso a diario— la mitad son reglas
-que algo impide y la otra mitad es disciplina.
+falla cuando alguien se olvida. En mi proyecto —el que uso a diario— son pocas las reglas
+que algo impide, y el resto es disciplina.
 
 **Obligatorio porque lo impide algo técnico:**
 
 - La verificación da **falso** si falla un solo paso. No es un resumen de lo que pasó: es
   un resultado. Si tu comando de verificación termina bien con un paso roto, no sirve.
 - El merge está **atado al commit verificado**: si alguien empujó algo después, GitHub
-  rechaza el merge. Eso es `--match-head-commit` en `gh pr merge`, y lo corre el Captain.
+  rechaza el merge. Eso es `--match-head-commit` en `gh pr merge`: protege **sólo si el
+  Captain usa ese comando**, porque GitHub no lo exige por sí solo. Lo corre el Captain.
 - La **protección de rama**, si la activás, impide el push directo a la rama principal.
   Recomiendo activarla. En repositorios privados GitHub la cobra; en públicos es gratis.
   Mientras no esté activa, nada impide técnicamente un push directo a `main`.
@@ -195,8 +201,9 @@ que algo impide y la otra mitad es disciplina.
 - Un thread por trabajo, una rama por trabajo, nunca trabajar en la rama principal.
 - Que el autor de un PR no lo mergee con hallazgos abiertos. La review deja hallazgos;
   si no hay protección de rama, nadie impide mergear igual.
-- Evidencia antes y después. Desde hoy la exige el revisor como bloqueante, y eso la hace
-  semi-obligatoria: sigue dependiendo de que el revisor corra.
+- Evidencia antes y después. El revisor la exige como bloqueante **si está escrita en el
+  `AGENTS.md` del repositorio** (por eso la plantilla trae esa regla); sigue dependiendo de
+  que el revisor corra.
 - Un cambio por publicación, con un chequeo de salud después.
 - Máximo dos rondas de arreglos antes de frenar y avisar. Una ronda es un push con su
   verificación y su review; la tercera vez que no converge, se frena.
@@ -210,9 +217,9 @@ pase, no lo que pasa hoy.
 - Una prueba de humo después de publicar, además del chequeo de salud.
 - Que el Captain abra él mismo el resultado de la verificación en vez de confiar en el
   resumen que le pasa el thread.
-- La vuelta atrás escrita antes de publicar: la adoptamos el mismo día que escribí esto y
-  todavía no tiene uso real. Está en [reglas/publicar.md](reglas/publicar.md) como
-  checklist, y no tengo un caso que la haya probado.
+- La vuelta atrás escrita antes de publicar: es lo más nuevo de estas reglas y todavía no
+tiene uso real. Está en [reglas/publicar.md](reglas/publicar.md) como checklist, y no tengo
+un caso que la haya probado.
 
 Nada de esto viene con números. No pongo porcentajes ni tiempos porque no tengo una
 medición que los respalde.

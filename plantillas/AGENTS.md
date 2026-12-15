@@ -64,10 +64,19 @@ decide si entra así.
 
 ## Reviews
 
-- El revisor tiene que marcar como bloqueante cualquier cambio que no traiga la evidencia
-  que corresponde a lo que toca (ver `reglas/evidencia.md` en el drive).
-- <PARA HACER CUMPLIR UNA CONVENCIÓN, ESCRIBILA ACÁ COMO HALLAZGO: manejo de errores,
-  acceso a datos, nombres, tamaño de función. Para permitir algo, escribí que no se marque.
-  Si no querés agregar nada, borrá este bullet entero.>
+Quien revisa lee este archivo: la review de Capy lee los `AGENTS.md` del repositorio y no el
+drive del Captain. Por eso lo que tiene que hacer cumplir está acá, y además completo en
+`reglas/evidencia.md` del drive.
+
+- **Evidencia, bloqueante.** Si el cambio se ve en una pantalla, o produce un texto, un
+audio, un número o un dato, el PR trae el **antes y el después** del mismo escenario, sobre
+el commit verificado. Falta uno de los dos: bloqueante. El antes se captura antes de tocar
+el código. Si el cambio no admite evidencia, el PR lo dice en una frase y por qué.
+- **Commit, bloqueante.** El PR pega el resumen de la verificación de ese commit: commit,
+resultado, pasos y pasos salteados.
+- **Vuelta atrás, bloqueante.** El PR dice cómo se deshace, con el comando y sus argumentos.
+- <PARA HACER CUMPLIR UNA CONVENCIÓN TUYA, ESCRIBILA ACÁ COMO HALLAZGO: manejo de errores,
+acceso a datos, nombres, tamaño de función. Para permitir algo, escribí que no se marque.
+Si no querés agregar nada, borrá este bullet entero.>
 - <AGREGÁ UNA LÍNEA POR CONVENCIÓN Y NADA MÁS: cada renglón de acá es un hallazgo más que
-  alguien tiene que contestar.>
+alguien tiene que contestar.>
