@@ -107,7 +107,7 @@ en el drive del Captain.
 4. **Pedile al Captain el comando de verificación**, en el chat, con el texto de
    [plantillas/pedido-verificacion.md](plantillas/pedido-verificacion.md). El Captain abre
    un thread que lo arma y te deja un PR. Sin ese comando no hay paso 4 del proceso: los
-   demás PRs esperan o se dicen sin verificar.
+   PRs esperan a que exista, o se dicen como no verificados.
 5. **Elegí el revisor**: usá la review de Capy si tu plan la tiene, o la automatización con
    [reglas/reviewer.md](reglas/reviewer.md) si no. Uno, no los dos
    ([Reviews](https://docs.capy.ai/review)).
