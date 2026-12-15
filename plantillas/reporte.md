@@ -23,10 +23,12 @@ bloqueo, no una tarea pendiente.>
 
 ## Costo
 
-- Tokens del thread: <NÚMERO LEÍDO, NO ESTIMADO>
+Opcional. Si lo tenés, se lee del uso del thread en la API de Capy (campo `usage`), no se
+estima. Si no lo tenés a mano, escribí «no disponible» y seguí.
+
+- Tokens del thread: <NÚMERO LEÍDO>
 - Costo del thread: <NÚMERO>
 - Subagentes: <NÚMERO O «no hubo»>
-- Total: <NÚMERO>
 
 ## Lección
 

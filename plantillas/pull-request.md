@@ -11,13 +11,17 @@ fix(listas): cargar dos veces el mismo ítem ya no lo duplica
 
 ## Commit verificado
 
+Resumen pegado acá, no sólo una ruta de máquina:
+
 - Commit: `<SHA COMPLETO>`
 - Verificación: `<COMANDO_DE_VERIFICACION> --sha <SHA>`
-- Resultado: `success: true` en los <N> pasos, <TIEMPO> en total
-- Reporte: `<RUTA DEL REPORTE.json>`
+- Resultado: `success: true` en <N> pasos, <TIEMPO> en total
+- Pasos salteados: <NINGUNO / CUÁLES Y POR QUÉ>
+- Pruebas extra del área: <CUÁLES, O «NINGUNA»>
 
 Un push nuevo a esta rama invalida esta línea: la descripción se actualiza con el commit
-nuevo y su reporte nuevo.
+nuevo y su resultado nuevo. La ruta del reporte se puede sumar al final, pero no reemplaza
+al resumen: quien lee el PR no tiene esa máquina.
 
 ## Evidencia
 

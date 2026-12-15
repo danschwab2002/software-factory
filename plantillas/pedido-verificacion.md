@@ -1,9 +1,9 @@
 # Pedido listo: armá el comando de verificación
 
 <!--
-Pegale este texto a tu agente, en un thread aparte, cuando todavía no tenés comando de
-verificación. Lo que devuelve es un comando único que sirve para todos los cambios. Se
-arma una vez; después se usa igual siempre.
+Se lo pedís al **Captain**, en el chat del Captain: él abre el thread que lo arma. Lo que
+devuelve es un comando único que sirve para todos los cambios. Se arma una vez; después se
+usa igual siempre. Los comandos los corre el agente, no vos.
 -->
 
 ---
@@ -24,7 +24,8 @@ El comando tiene que:
   de trabajo, que tiene cosas sueltas).
 - Instalar desde cero con las versiones fijas del lockfile.
 - Correr, en este orden: chequeo de tipos, pruebas automáticas, migraciones sobre una base
-  vacía, y build de producción.
+  vacía, y build de producción. Los pasos que no aplican a este proyecto (por ejemplo, un
+  proyecto que no tiene tipos) los saltea y lo dice en la salida.
 - Devolver **error** si falla cualquiera de esos pasos. Un solo paso rojo y el resultado
   tiene que ser «mal».
 - Aceptar pruebas extra por parámetro, por ejemplo `--spec nombre`, para correr además las
@@ -43,4 +44,7 @@ Entregame:
 3. Una corrida de prueba real, con su reporte, sobre el commit actual.
 4. El pedido de una línea para poner en `AGENTS.md` bajo «Verificación».
 
-No lo agregues a la rama principal: abrí un PR como cualquier otro cambio.
+Abrí un PR como cualquier otro cambio, sobre una rama, nunca en la principal. Ese PR es el
+único que puede no tener un resultado de verificación previo: verificálo corriendo el
+comando nuevo sobre su propio commit y pegá el resultado. Si el comando todavía no puede
+correr completo, decilo en el PR y que la persona decida.

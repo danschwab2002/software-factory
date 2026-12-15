@@ -8,7 +8,9 @@ frena y pregunta.
 
 ## Issue
 
-<CODIGO DEL ISSUE>
+<CODIGO DEL ISSUE, TIPO PROY-12. Lo abre el Captain con el pedido de la persona;
+no lo abrís vos. El thread que hace el trabajo tiene su propio código, y con ese se nombra
+el reporte.>
 
 ## Pedido, en las palabras de la persona
 
