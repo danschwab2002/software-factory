@@ -32,6 +32,9 @@ cd ../mi-proyecto-cambio
 git switch -c fix/listas-doble-carga
 ```
 
+Si la rama principal de tu proyecto se llama `master`, cambiá `main` por `master` en el
+comando: `git worktree add` falla si la rama que nombrás no existe.
+
 Y pegá esto en el `CLAUDE.md` del repositorio (o en `AGENTS.md`, que Claude Code también
 lee si lo enlazás: `ln -s AGENTS.md CLAUDE.md`):
 

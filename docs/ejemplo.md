@@ -7,17 +7,9 @@ recorrido completo sin tener que imaginar nada.
 ítems de compras y los demás los tachan desde el teléfono. Tiene una pantalla, un botón
 «Agregar» y una lista.
 
-**Las palabras que van a aparecer** (cada una, la primera vez):
-
-- **Repositorio**: la carpeta del proyecto con todo su historial de cambios.
-- **Rama**: una línea de trabajo paralela. La principal se llama `main`.
-- **Commit**: una foto del código en un momento, con una huella única (el **SHA**) que
-  cambia si cambia una sola letra.
-- **PR (pull request)**: el pedido de sumar una rama a `main`, con el cambio a la vista.
-- **Merge**: aceptar ese pedido y sumar el cambio a `main`.
-- **Verificación**: el comando que corre las pruebas sobre un commit y dice si está bien.
-- **Evidencia**: la captura, el audio o el número que muestra cómo estaba antes y cómo
-  quedó después.
+Los términos técnicos que aparecen acá están en el [glosario del README](../README.md#glosario).
+La rama principal de este proyecto se llama `main`; si la tuya se llama `master`, cambiá el
+nombre en los comandos.
 
 ---
 
@@ -36,7 +28,8 @@ pedido es el problema, no el arreglo.
 El Captain abre un issue y escribe el brief. El brief es el archivo
 [plantillas/brief.md](../plantillas/brief.md) completado:
 
-> **Issue**: PIZ-41
+> **Issue**: PIZ-41 (el issue lo abrió el Captain; el thread que hace el trabajo tiene su
+> propio código, PIZ-43, y con ese se nombra el reporte)
 >
 > **Pedido**: «Si toco dos veces rápido Agregar, el ítem me aparece dos veces en la lista.»
 >
@@ -147,10 +140,13 @@ Cuando alguien toca «Agregar» dos veces rápido, ahora se guarda un solo ítem
 Antes se guardaban dos y había que borrar uno a mano.
 
 ## Commit verificado
+Resumen pegado acá, no sólo una ruta de máquina:
+
 - Commit: 7a91de0f3c5b2e88a1d4c6b90f2e7a3d5c8b1e64
 - Verificación: ./scripts/verify.sh --sha 7a91de0 --spec listas
 - Resultado: success: true en 6 pasos, 181.2 s
-- Reporte: ~/.cache/pizarra-verify/7a91de0f/run-02/report.json
+- Pasos salteados: ninguno
+- Pruebas extra del área: listas
 
 ## Evidencia
 Antes: un ítem duplicado (imagen adjunta, capturada antes del cambio, 2026-12-14).
@@ -176,6 +172,8 @@ Si hubiera dicho «no, el problema es que el botón queda apretado», eso no es 
 es un pedido nuevo, con su brief.
 
 ## 10. Entrega controlada
+
+Lo corre el Captain, no la persona:
 
 ```bash
 gh pr merge 41 --merge --match-head-commit 7a91de0f3c5b2e88a1d4c6b90f2e7a3d5c8b1e64
@@ -207,7 +205,7 @@ PR 41 · commit verificado 7a91de0f · success: true · review con 1 menor resue
 ## Qué falta
 Nada.
 
-## Costo
+## Costo (opcional)
 Tokens del thread: 3.912.480 · Costo: US$ 0,84 · Total: US$ 0,84
 
 ## Lección
