@@ -7,7 +7,7 @@ cada una a su manera y cada vez más, pedazos de todo eso. Lo que ninguna te da 
 **el flujo**: trabajo aislado, verificación atada al commit, revisión por otro, decisión de
 la persona y vuelta atrás escrita.
 
-Los links son los oficiales al 15/12/2026. Si alguno cambia, buscá el título en la doc de
+Los links son los oficiales al 21/12/2026. Si alguno cambia, buscá el título en la doc de
 cada herramienta.
 
 ## Lo que hay que declarar en todas
@@ -42,8 +42,9 @@ en paralelo. Fuente: [Run parallel sessions with
 worktrees](https://code.claude.com/docs/en/worktrees).
 
 **Qué no trae por defecto.** Que cada trabajo use un worktree: eso hay que pedirlo con el
-flag o declararlo. Tampoco trae la verificación atada al commit verificado ni una revisión
-hecha por otro agente sobre el diff completo.
+flag o declararlo. La revisión existe, con el comando `/code-review`
+([Commands](https://code.claude.com/docs/en/commands)), pero hay que pedirla: no corre sola
+al terminar un trabajo. Tampoco trae la verificación atada al commit verificado.
 
 **Qué declarar.** En el `CLAUDE.md` del repositorio (o en `AGENTS.md`, enlazado con
 `ln -s AGENTS.md CLAUDE.md`):
@@ -67,9 +68,13 @@ hecha por otro agente sobre el diff completo.
 archivo por carpeta, donde el más cercano gana. Fuente: [Custom instructions with
 AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
-**Qué no trae por defecto.** La carpeta por trabajo: la doc de Codex no documenta un
-comando propio de worktree, así que dos trabajos en paralelo en la misma máquina se separan
-con el comando de arriba.
+También tiene worktrees propios en la app
+([Worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees)) y revisión de
+cambios con `/review` ([Code review](https://learn.chatgpt.com/docs/code-review)).
+
+**Qué no trae por defecto.** Que cada trabajo vaya en su worktree y que cada cambio pase
+por la revisión: las dos cosas se eligen o se piden. Si trabajás en la terminal, el comando
+de arriba separa dos trabajos en la misma máquina.
 
 **Qué declarar.** Las reglas de [plantillas/AGENTS.md](../plantillas/AGENTS.md) sirven tal
 cual, porque es el mismo archivo que ya lee. Lo que hay que agregar es el aislamiento:
@@ -93,8 +98,10 @@ y revisión de código con Copilot
 ([Using GitHub Copilot code review](https://code.visualstudio.com/docs/agents/guides/code-review-with-copilot)).
 
 **Qué no trae por defecto.** Que el trabajo vaya en un worktree: es una opción por sesión,
-no una regla. Y la revisión que trae es de los cambios, no un juicio sobre el diff con las
-reglas del proyecto.
+no una regla. La revisión de Copilot sí lee las reglas del proyecto, incluido
+`.github/copilot-instructions.md`
+([About Copilot code review](https://docs.github.com/en/copilot/concepts/agents/code-review)),
+pero sólo puede aplicar lo que dejaste escrito ahí.
 
 **Qué declarar.** En `.github/copilot-instructions.md`, que Copilot lee en todo el
 repositorio:
