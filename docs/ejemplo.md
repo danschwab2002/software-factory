@@ -69,7 +69,7 @@ existe: la única forma de mostrar el antes es haberlo guardado antes.
 El Captain abre un thread con su propia máquina. El thread:
 
 1. Lee el `AGENTS.md` del repositorio.
-2. Crea una rama: `fix(listas)-doble-carga`.
+2. Crea una rama: `fix/listas-doble-carga` (sin paréntesis: la terminal los interpreta).
 3. Escribe una prueba que reproduce el problema (falla, porque el problema existe).
 
 ```text
@@ -153,7 +153,10 @@ Antes: un ítem duplicado (imagen adjunta, capturada antes del cambio, 2026-12-1
 Después: un solo ítem, mismo escenario (imagen adjunta).
 
 ## Cómo se vuelve atrás
-git revert 7a91de0f. No hay migración ni datos que deshacer.
+git revert -m 1 <COMMIT DEL MERGE>. No hay migración ni datos que deshacer.
+
+(Va la forma, porque el commit del merge todavía no existe: lo completa el Captain después
+ de mergear.)
 
 ## Qué no cambia
 El botón «Borrar» y la sincronización entre teléfonos.

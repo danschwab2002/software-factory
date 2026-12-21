@@ -36,8 +36,12 @@ o la fecha en que se capturó.>
 
 ## Cómo se vuelve atrás
 
-<UNA LÍNEA CONCRETA: qué se hace para dejar esto como estaba. Ejemplo: «revertir este PR
-con `git revert <SHA>`; no hay migración ni datos que deshacer».>
+Acá va la **forma** de deshacer esto, porque el commit del merge todavía no existe: lo
+completa el Captain después de mergear.
+
+<UNA LÍNEA CONCRETA. Ejemplo: «revertir el merge con `git revert -m 1 <COMMIT DEL MERGE>`
+sobre la rama principal; no hay migración ni datos que deshacer». El `-m 1` no es opcional
+cuando el PR entra con merge: sin él, git no puede revertir un commit de dos padres.>
 
 ## Qué no cambia
 

@@ -14,7 +14,7 @@ mal» sin que nadie más mire.
 
 Antes de escribir nada:
 
-1. Lee el repositorio y contame qué hay: cómo se instala, qué chequeos existen hoy, qué
+1. Leé el repositorio y contame qué hay: cómo se instala, qué chequeos existen hoy, qué
    pruebas hay, si hay base de datos, si hay más de una aplicación.
 2. Si ya existe algo parecido, usalo como base. No inventes otro sistema.
 
@@ -45,6 +45,6 @@ Entregame:
 4. El pedido de una línea para poner en `AGENTS.md` bajo «Verificación».
 
 Abrí un PR como cualquier otro cambio, sobre una rama, nunca en la principal. Ese PR es el
-único que puede no tener un resultado de verificación previo: verificálo corriendo el
+único que puede no tener un resultado de verificación previo: verificalo corriendo el
 comando nuevo sobre su propio commit y pegá el resultado. Si el comando todavía no puede
 correr completo, decilo en el PR y que la persona decida.
